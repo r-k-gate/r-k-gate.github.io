@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="الدليل الشامل لاستخدام بوابة القراءة والمعرفة على ويندوز وأندرويد: التصفح، القراءة، البحث، النطق، الإعدادات، والتحديثات.">
+<title>دليل الاستخدام الشامل — تطبيق بوابة القراءة والمعرفة (RKGate)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/chrome.css">
+<style>
+  :root {
+    color-scheme: light;
+    --primary: #0b5c7e;
+    --primary-dark: #073b52;
+    --primary-light: #eaf3fb;
+    --accent: #d9a441;
+    --accent-hover: #c49132;
+    --bg: #f5f8fa;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #546575;
+    --border: #dbe5ee;
+    --border-subtle: #edf2f7;
+    --success: #15803d;
+    --success-bg: #edfdf2;
+    --note-bg: #fffbeb;
+    --note-border: #fcd34d;
+    --note-text: #92400e;
+    --shadow-sm: 0 2px 6px rgba(11, 92, 126, 0.05);
+    --shadow-md: 0 6px 18px rgba(11, 92, 126, 0.08);
+    --shadow-lg: 0 12px 28px rgba(7, 59, 82, 0.16);
+    --radius: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-main);
+    font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+    line-height: 1.85;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+
+  /* الروابط داخل النص مميّزة بخط تحتي وليس باللون وحده. */
+  main a:not(.btn-action) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  main a.btn-action {
+    text-decoration: none;
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 30px 20px 80px;
+  }
+
+  /* Hero Section */
+  .hero {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #ffffff;
+    border-radius: calc(var(--radius) * 1.5);
+    padding: 45px 35px;
+    margin-bottom: 35px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -20%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(217, 164, 65, 0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    line-height: 1.35;
+  }
+
+  .hero p.lead {
+    font-size: 17.5px;
+    line-height: 1.7;
+    opacity: 0.95;
+    margin-bottom: 15px;
+    max-width: 850px;
+  }
+
+  .version-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 4px 14px;
+    border-radius: 99px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .badges-grid {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .badge {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    padding: 5px 14px;
+    border-radius: 99px;
+    font-size: 13.5px;
+    font-weight: 500;
+    backdrop-filter: blur(4px);
+  }
+
+  /* Table of Contents */
+  .toc-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px 30px;
+    margin-bottom: 35px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .toc-card h2 {
+    font-size: 20px;
+    color: var(--primary-dark);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 10px;
+  }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 10px 24px;
+    list-style: none;
+    counter-reset: toc-counter;
+  }
+
+  .toc-grid li {
+    counter-increment: toc-counter;
+    display: flex;
+    align-items: center;
+  }
+
+  .toc-grid a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    font-weight: 500;
+    padding: 4px 0;
+  }
+
+  .toc-grid a::before {
+    content: counter(toc-counter) ".";
+    color: var(--accent);
+    font-weight: 700;
+    min-width: 22px;
+  }
+
+  .toc-grid a:hover {
+    transform: translateX(-4px);
+    color: var(--primary);
+  }
+
+  /* Section Styles */
+  section {
+    margin-bottom: 25px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 35px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .section-num {
+    background: var(--primary);
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Structured Numbered Items */
+  .item-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+  }
+
+  .item-list > li {
+    position: relative;
+    padding-right: 32px;
+    margin-bottom: 14px;
+    color: var(--text-main);
+  }
+
+  .item-list > li::before {
+    content: attr(data-num);
+    position: absolute;
+    right: 0;
+    top: 2px;
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 14.5px;
+  }
+
+  .sub-list {
+    list-style: none;
+    padding-right: 18px;
+    margin-top: 6px;
+  }
+
+  .sub-list > li {
+    position: relative;
+    padding-right: 20px;
+    margin-bottom: 6px;
+    color: var(--text-muted);
+  }
+
+  .sub-list > li::before {
+    content: "•";
+    position: absolute;
+    right: 4px;
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  strong {
+    color: var(--primary-dark);
+  }
+
+  /* Callout boxes */
+  .box {
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .box-tip {
+    background-color: var(--primary-light);
+    border: 1px solid #bfd9ee;
+    color: var(--primary-dark);
+  }
+
+  .box-note {
+    background-color: var(--note-bg);
+    border: 1px solid var(--note-border);
+    color: var(--note-text);
+  }
+
+  /* Contact Section */
+  .contact-card {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: #ffffff;
+    border-radius: calc(var(--radius) * 1.3);
+    padding: 35px 30px;
+    margin-top: 25px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .contact-card h2 {
+    font-size: 24px;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+
+  .contact-card p {
+    opacity: 0.94;
+    margin-bottom: 12px;
+  }
+
+  /* Community Invite Sub-box inside Contact */
+  .community-invite-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 20px 0;
+  }
+
+  .community-invite-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .contact-items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+
+  .contact-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .contact-box-title {
+    font-size: 12px;
+    opacity: 0.85;
+    margin-bottom: 4px;
+  }
+
+  .contact-box-val {
+    font-size: 15px;
+    font-weight: 700;
+    direction: ltr;
+    text-align: left;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .copy-btn {
+    background: var(--accent);
+    color: #1e293b;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    align-self: flex-start;
+  }
+
+  .copy-btn:hover {
+    background: var(--accent-hover);
+  }
+
+  .copy-btn.copied {
+    background: #22c55e;
+    color: #ffffff;
+  }
+
+  .actions-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+  }
+
+  .btn-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14.5px;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.12);
+    transition: all 0.2s ease;
+  }
+
+  .btn-action:hover {
+    background: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  .btn-wa:hover { background: #25d366; border-color: #25d366; }
+  .btn-tg:hover { background: #0088cc; border-color: #0088cc; }
+  .btn-em:hover { background: #ea4335; border-color: #ea4335; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Back to top button */
+  .back-to-top {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    background: var(--primary);
+    color: #ffffff;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    border: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 100;
+  }
+
+  .back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .back-to-top:hover {
+    background: var(--accent);
+    color: #1e293b;
+    transform: translateY(-3px);
+  }
+
+  @media (max-width: 768px) {
+    .hero { padding: 30px 20px; }
+    .hero h1 { font-size: 24px; }
+    .hero p.lead { font-size: 15.5px; }
+    .card { padding: 18px 20px; }
+    .toc-card { padding: 20px; }
+    .section-title { font-size: 19px; }
+  }
+
+  /* في وضع الألوان القسري نستخدم ألوان النظام حتى يبقى النص مقروءاً. */
+  @media (forced-colors: active) {
+    .card, .box, .toc-card, .contact-box, .copy-btn, .contact-item, a.btn-action,
+    .section-title, .item-list li, h2, h3, p, li, strong {
+      background-color: Canvas !important;
+      color: CanvasText !important;
+      border-color: CanvasText !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<a class="rk-skip" href="#main">تخطَّ إلى المحتوى الرئيسي</a>
+
+<header class="rk-site-header">
+  <div class="rk-wrap">
+    <a class="rk-brand" href="index.html" aria-label="الصفحة الرئيسية لبوابة القراءة والمعرفة">بوابة القراءة والمعرفة</a>
+    <nav class="rk-nav" aria-label="القائمة الرئيسية">
+      <ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="guide.html" aria-current="page">الدليل</a></li>
+        <li><a href="download.html">التحميل</a></li>
+        <li><a href="about.html">حول المطور</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- HERO BANNER -->
+<header class="hero">
+  <div class="version-tag">منظومة موحدة لنظامي Windows و Android</div>
+  <h1>دليل استخدام «بوابة القراءة والمعرفة» (RKGate)</h1>
+  <p class="lead">
+    <strong>RKGate (Reading and Knowledge Gate)</strong> — منصة معرفية عربية شاملة ومتكاملة تجمع بين مكتبات التراث والكتب الحديثة والموسوعات العالمية، وتتيح البحث المتعمق، والتحميل الكامل للمطالعة دون إنترنت، مع محرك نطق صوتي متعدد الخيارات ودعم كامل لقارئات الشاشة.
+  </p>
+  <div class="badges-grid" aria-label="أهم ميزات التطبيق">
+    <span class="badge">💻 نظام ويندوز & 📱 نظام أندرويد</span>
+    <span class="badge">📚 تخصصات تراثية، علمية وتقنية</span>
+    <span class="badge">🗣️ دعم شامل لمحركات النطق الصوتية</span>
+    <span class="badge">⚡ قراءة وتحميل كامل أوفلاين</span>
+    <span class="badge">🔍 بحث فوري وشامل في المتون</span>
+    <span class="badge">♿ توافق متقدم مع قارئات الشاشة</span>
+  </div>
+</header>
+
+<!-- TABLE OF CONTENTS -->
+<nav class="toc-card" aria-label="فهرس الدليل">
+  <h2>📑 محتويات الدليل</h2>
+  <ol class="toc-grid">
+    <li><a href="#sec-1">فلسفة المنظومة والمنصات المدعومة</a></li>
+    <li><a href="#sec-2">تصفح المكتبات واستعراض الأقسام</a></li>
+    <li><a href="#sec-3">قدرات القراءة وتخصيص المتن</a></li>
+    <li><a href="#sec-4">أنظمة البحث المتعددة</a></li>
+    <li><a href="#sec-5">محركات تحويل النص إلى كلام (TTS)</a></li>
+    <li><a href="#sec-6">مركز المعلومات والموسوعات والأخبار</a></li>
+    <li><a href="#sec-7">المكتبة الشخصية والمحتوى المحمل</a></li>
+    <li><a href="#sec-8">العلامات الملونة والتعليقات والمرجعيات</a></li>
+    <li><a href="#sec-9">منظومة الإعدادات الموحدة</a></li>
+    <li><a href="#sec-10">التحديثات الذكية وسهولة الوصول</a></li>
+    <li><a href="#sec-11">المصادر المعتمدة</a></li>
+    <li><a href="#sec-12">الأسئلة الشائعة (FAQ)</a></li>
+    <li><a href="#sec-13">المطور وقنوات التواصل</a></li>
+  </ol>
+</nav>
+
+<main id="main" tabindex="-1">
+
+  <!-- 1. OVERVIEW -->
+  <section id="sec-1">
+    <div class="section-header">
+      <span class="section-num">1</span>
+      <h2 class="section-title">فلسفة المنظومة والمنصات المدعومة</h2>
+    </div>
+    <div class="card">
+      <p style="margin-bottom: 14px;">صُمم تطبيق <strong>بوابة القراءة والمعرفة (RKGate)</strong> ليعمل بنفس المنطق البرمجي والوظائف المتطابقة على كل من <strong>نظام ويندوز (Windows)</strong> و<strong>نظام أندرويد (Android)</strong>، موفراً تجربة موحدة دون تعقيد أو الحاجة لتسجيل حسابات:</p>
+      <ul class="item-list">
+        <li data-num="1.1"><strong>العمل المباشر والفوري:</strong> إتاحة كامل وظائف التطبيق وأدواته فور التشغيل دون طلب أي تسجيل دخول أو جمع بيانات شخصية.</li>
+        <li data-num="1.2"><strong>استقلالية العمل دون إنترنت (أوفلاين):</strong> يحتاج التطبيق للاتصال بالإنترنت فقط أثناء التصفح الأولي، أو إجراء البحث الحي، أو تنزيل الكتب، أو تفقد التحديثات؛ بينما تعمل المواد المحفوظة مسبقاً والمحركات المحلية دون اتصال بالشبكة تماماً.</li>
+        <li data-num="1.3"><strong>التوافقية التامة مع قارئات الشاشة:</strong> تم بناء البرنامج وفق معايير سهولة الوصول البرمجية ليتوافق بسلاسة مع برامج قراءة الشاشة للمكفوفين، سواء في ويندوز (NVDA و JAWS) أو في أندرويد (TalkBack و Jieshuo)، مع إعلانات صوتية فورية لحالات العمل والنتائج.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. BROWSING -->
+  <section id="sec-2">
+    <div class="section-header">
+      <span class="section-num">2</span>
+      <h2 class="section-title">تصفح المكتبات واستعراض الأقسام</h2>
+    </div>
+    <div class="card">
+      <p style="margin-bottom: 14px;">يوفر التطبيق فهرسة شاملة لآلاف الكتب والمصنفات التراثية والحديثة ضمن بنية شجرية مصنفة بدقة وسرعة عالية في جلب وتداول البيانات:</p>
+      
+      <ul class="item-list">
+        <li data-num="2.1"><strong>نظام العرض الهرمي (الشجري):</strong> تنظيم المحتوى وفق هيكل هرمي متدرج يبدأ بالأقسام الرئيسية، والتي تتفرع بدورها إلى أقسام فرعية متعددة ومتتالية وصولاً إلى قوائم الكتب، مما يمنح تجربة تصفح دقيقة ومنظمة للمكتبات الضخمة.</li>
+        <li data-num="2.2"><strong>تنوع المجالات والتخصصات:</strong> يشتمل التطبيق على أقسام علمية وتخصصية واسعة، تشمل علوم الشريعة، اللغة، الأدب، التاريخ، بالإضافة إلى مجالات <strong>القانون</strong>، <strong>الرياضيات</strong>، و<strong>هندسة وتكنولوجيا المعلومات</strong>.</li>
+        <li data-num="2.3"><strong>انسيابية التنقل والرجوع التتابعي:</strong> إمكانية الرجوع خطوة واحدة للخلف عبر زر الرجوع المخصص في واجهة التطبيق أو من خلال زر الرجوع الخاص بالنظام؛ حيث يتم الانتقال تراجعياً بين الأقسام الفرعية دون إغلاق التطبيق فجأة، مع إظهار نافذة تأكيد الخروج (هل تريد الخروج؟) فقط عند استخدام زر الرجوع من الشاشة الرئيسية.</li>
+        <li data-num="2.4"><strong>سرعة واستقرار جلب البيانات:</strong> اعتماد تقنيات متطورة في استدعاء وفهرسة محتويات الكتب والأقسام لحظياً وبأعلى استجابة دون بطء أو تأخير.</li>
+        <li data-num="2.5"><strong>المتابعة التلقائية لآخر موضع:</strong> عند فتح أي كتاب، ينتقل البرنامج تلقائياً إلى الصفحة التي توقفت عندها في جلستك السابقة.</li>
+        <li data-num="2.6"><strong>التحميل والمطالعة الدائمة:</strong> إمكانية تنزيل المتن الكامل للكتاب محلياً بنقرة واحدة، لتصفحه والبحث فيه لاحقاً بدون إنترنت.</li>
+        <li data-num="2.7"><strong>البطاقة التعريفية للكتاب:</strong> الاطلاع على بيانات المصنف التفصيلية (المؤلف، المحقق، دار النشر، وبيانات الطبعة) ومشاركتها مباشرة.</li>
+      </ul>
+
+      <div class="box box-tip">
+        <strong>💡 آلية استعراض قائمة الكتب داخل القسم (الفارق بين النسختين):</strong>
+        <span>يتطابق المحتوى تماماً بين النظامين، ويكمن الفارق الوحيد في طريقة استعراض وتمرير كتب القسم الواحد:</span>
+        <ul class="sub-list" style="margin-top: 6px;">
+          <li><strong>في نسخة ويندوز (Windows):</strong> يعتمد التطبيق <strong>نظام الصفحات المستقلة والمرقمة</strong>؛ بحيث يتم التنقل بين دفعات الكتب عبر أوامر (الصفحة التالية، السابقة، الأولى، والأخيرة).</li>
+          <li><strong>في نسخة أندرويد (Android):</strong> يعتمد التطبيق <strong>نظام الجلب التراكمي المستمر</strong>؛ بحيث تظهر دفعة الكتب الأولى، ومع استدعاء خيار «المزيد» يتم جلب الدفعات التالية تباعاً حتى اكتمال كامل قائمة كتب القسم.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. READING -->
+  <section id="sec-3">
+    <div class="section-header">
+      <span class="section-num">3</span>
+      <h2 class="section-title">قدرات القراءة وتخصيص المتن</h2>
+    </div>
+    <div class="card">
+      <ul class="item-list">
+        <li data-num="3.1"><strong>مرونة التنقل في المتن:</strong> دعم القفز المباشر برقم الصفحة، والتحرك التتابعي صفحة بصفحة، أو الانتقال الشجري عبر فهرس الأبواب والموضوعات، مع استجابة فورية وسريعة في عرض الصفحات.</li>
+        <li data-num="3.2"><strong>أنماط العرض المريحة:</strong> التبديل التام بين المظهر الفاتح والداكن (الوضع الليلي)، وخيار ملء الشاشة لحجب العناصر والتركيز على المتن.</li>
+        <li data-num="3.3"><strong>معالجة التشكيل والخطوط:</strong> خيار لحظي لإظهار أو إخفاء حركات الإعراب والتشكيل، مع التحكم الكامل في تكبير الخط وتصغيره وتغيير عائلته.</li>
+        <li data-num="3.4"><strong>أنماط تقسيم النصوص:</strong> أربعة أساليب لعرض وتقسيم النص تناسب مختلف الأذواق: (النمط السطري، نمط الفقرات المدمجة، نمط الجمل، أو كتلة النص الكاملة).</li>
+        <li data-num="3.5"><strong>التحديد والنسخ والمشاركة:</strong> إمكانية التحديد المفرد لسطر معين، أو التحديد المتعدد لعدة أسطر متتالية دفعة واحدة لنسخها أو مشاركتها.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. SEARCH -->
+  <section id="sec-4">
+    <div class="section-header">
+      <span class="section-num">4</span>
+      <h2 class="section-title">أنظمة البحث المتعددة</h2>
+    </div>
+    <div class="card">
+      <ul class="item-list">
+        <li data-num="4.1"><strong>البحث العام الموحد:</strong> استعلام شامل وسريع يبحث عبر كافة أقسام ومكتبات التطبيق دفعة واحدة، مع إمكانية إيقاف المعالجة في أي وقت ومراجعة ما تم استرجاعه.</li>
+        <li data-num="4.2"><strong>البحث المخصص داخل القسم:</strong> تضييق نطاق الاستعلام ليعمل حصراً ضمن كتب تصنيف أو قسم محدد.</li>
+        <li data-num="4.3"><strong>البحث المتعمق في متن الكتاب:</strong> البحث داخل نصوص صفحات الكتاب الجاري، مع استعراض مقتطفات من أماكن ورود العبارات، وأرقام الصفحات، وإمكانية الانتقال الفوري لموضع الشاهد.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. TTS ENGINES -->
+  <section id="sec-5">
+    <div class="section-header">
+      <span class="section-num">5</span>
+      <h2 class="section-title">محركات تحويل النص إلى كلام (TTS)</h2>
+    </div>
+    <div class="card">
+      <p style="margin-bottom: 14px;">يضم التطبيق منظومة نطق صوتي متكاملة تتيح الاستماع المباشر للكتب مع التظليل البصري التزامني للسطر المقروء، والتحكم التام في السرعة ومستوى الصوت ونبرة النطق:</p>
+      
+      <ul class="item-list">
+        <li data-num="5.1">
+          <strong>محركات النظام الشاملة (System TTS Engines):</strong>
+          دعم كامل لكافة محركات قراءة النصوص المثبتة على النظام والتي تدعم اللغة العربية أو تشتمل على أصوات عربية (مثل محرك Google ومحركات الشركات المصنعة)، مما يتيح القراءة أوفلاين دون إنترنت بأعلى مرونة ممكنة.
+        </li>
+        <li data-num="5.2">
+          <strong>محرك أصوات مايكروسوفت الطبيعية (Microsoft Natural Voices):</strong>
+          محرك سحابي فائق الجودة يقرأ بنبرة بشرية طبيعية ومخارج ألفاظ متقنة وتشكيل سليم، ويدعم القراءة التلقائية المتواصلة والانتقال السلس بين الصفحات المتتالية لكامل الكتاب أو نطاق صفحات محدد دون أي انقطاع أثناء القراءة (يتطلب اتصالاً بالإنترنت).
+        </li>
+        <li data-num="5.3">
+          <strong>محرك CP5 / SAPI (حصري لنسخة ويندوز):</strong>
+          محرك إضافي خاص بنظام ويندوز، يعمل <strong>دون إنترنت (أوفلاين)</strong> مستنداً إلى مكتبات SAPI وأصوات النظام المثبتة على الكمبيوتر.
+        </li>
+        <li data-num="5.4">
+          <strong>محركات الذكاء الاصطناعي (ElevenLabs و Gemini):</strong>
+          توليد صوتي استثنائي عالي الواقعية عبر مفاتيح الربط البرمجي السحابية (API Keys).
+        </li>
+      </ul>
+
+      <div class="box box-note">
+        <strong>⚠️ ملحوظة هامة حول ElevenLabs و Gemini:</strong>
+        <span>يُستحسن ويُوصى بشدة باستخدام <strong>مفتاح اشتراك مدفوع (Paid API Key)</strong> لكل من محركي ElevenLabs و Gemini؛ وذلك لتجاوز قيود الحسابات المجانية الضيقة على عدد الحروف والمحاولات في الدقيقة، وضمان استيعاب قراءة النصوص والصفحات الطويلة بشكل متواصل ومستقر.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. INFO CENTER -->
+  <section id="sec-6">
+    <div class="section-header">
+      <span class="section-num">6</span>
+      <h2 class="section-title">مركز المعلومات والموسوعات والأخبار</h2>
+    </div>
+    <div class="card">
+      <ul class="item-list">
+        <li data-num="6.1"><strong>الموسوعات المعرفية الحرة:</strong> استعراض فوري وبحث مباشر في (ويكيبيديا العربية والإنجليزية، ويكاموس، ويكي الاقتباس، ويكي مصدر، وموسوعة المعرفة).</li>
+        <li data-num="6.2"><strong>الاستكشاف والمقالات العشوائية:</strong> توليد مقالات ومواد معرفية عشوائية بضغطة زر لتوسيع المدارك وتحفيز القراءة الحرة.</li>
+        <li data-num="6.3"><strong>الموجز الإخباري والتقني:</strong> متابعة أحدث الأخبار والتحليلات الثقافية والتقنية عبر موجز لمصادر عالمية موثوقة.</li>
+        <li data-num="6.4"><strong>بيئة قراءة موحدة للمقالات:</strong> قراءة نصوص الموسوعات داخل نفس واجهة القارئ، مع إمكانية حفظ المقالات في المفضلة للرجوع إليها.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. PERSONAL LIBRARY -->
+  <section id="sec-7">
+    <div class="section-header">
+      <span class="section-num">7</span>
+      <h2 class="section-title">المكتبة الشخصية والمحتوى المحمل</h2>
+    </div>
+    <div class="card">
+      <ul class="item-list">
+        <li data-num="7.1"><strong>قائمة المفضلة:</strong> حفظ الكتب والمواد الموسوعية المهمة للوصول إليها مباشرة دون الحاجة للبحث عنها مجدداً.</li>
+        <li data-num="7.2"><strong>المكتبة المحملة أوفلاين:</strong> إدارة الكتب التي تم تنزيل نصوصها الكاملة وتخزينها محلياً، مع إمكانية قراءتها والبحث فيها دون إنترنت، وحذف أي كتاب مستقبلاً بمرونة لتوفير المساحة.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8. MARKS & NOTES -->
+  <section id="sec-8">
+    <div class="section-header">
+      <span class="section-num">8</span>
+      <h2 class="section-title">العلامات الملونة والتعليقات والمرجعيات</h2>
+    </div>
+    <div class="card">
+      <ul class="item-list">
+        <li data-num="8.1"><strong>العلامات الملونة (Bookmarks):</strong> تمييز السطور المهمة بخمسة ألوان رمزية دلالية، مع خيار كتابة ملاحظة تظهر مقرونة بذلك السطر.</li>
+        <li data-num="8.2"><strong>التعليقات والهوامش:</strong> تدوين ملاحظات وهوامش مخصصة لكل صفحة، مع إمكانية استعراضها وتعديلها أو حذفها مجتمعة.</li>
+        <li data-num="8.3"><strong>نقاط التوقف المرجعية:</strong> حفظ مواضع معينة داخل فصول الكتاب للرجوع السريع إليها عند الحاجة.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 9. SETTINGS -->
+  <section id="sec-9">
+    <div class="section-header">
+      <span class="section-num">9</span>
+      <h2 class="section-title">منظومة الإعدادات الموحدة</h2>
+    </div>
+    <div class="card">
+      <p style="margin-bottom: 14px;">خيارات وإعدادات التطبيق متطابقة تماماً وتعمل بالمنطق ذاته على نسختي ويندوز وأندرويد:</p>
+      <ul class="item-list">
+        <li data-num="9.1"><strong>الإعدادات العامة:</strong> تحديد سعة النتائج المعروضة لكل دفعة، وضبط دورة الفحص التلقائي للتحديثات، وخيار إبقاء الشاشة مضاءة أثناء القراءة.</li>
+        <li data-num="9.2"><strong>المظهر والعرض:</strong> التبديل بين الوضع الفاتح والداكن، وتحديد الحجم الدائم للخط، واختيار عائلة الخط ولون الخلفية.</li>
+        <li data-num="9.3"><strong>معالجة النصوص:</strong> تخصيص الوضع الافتراضي لإظهار أو كتم علامات التشكيل، وتحديد أسلوب تقسيم الأسطر المفضل.</li>
+        <li data-num="9.4"><strong>المؤثرات الصوتية:</strong> تفعيل أو تعطيل أصوات التنبيهات والأزرار والتنقل مع ميزة الاستماع والمعاينة قبل الاعتماد.</li>
+        <li data-num="9.5"><strong>إعدادات القراءة الصوتية (TTS):</strong> تحديد المحرك الافتراضي، اختيار الصوت المفضل من بين كافة المحركات المدعومة، ضبط السرعة ودرجة النبرة ومستوى الصوت، وتخزين مفاتيح الـ API.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 10. UPDATES -->
+  <section id="sec-10">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <h2 class="section-title">التحديثات الذكية وسهولة الوصول</h2>
+    </div>
+    <div class="card">
+      <ul class="item-list">
+        <li data-num="10.1"><strong>التزويد السحابي المباشر للمحتوى:</strong> يرتبط التطبيق بخادم سحابي مخصص لإضافة وتجديد الأقسام ورفع الكتب فورياً وبشكل مستمر، مما يتيح ظهور المواد الجديدة مباشرة داخل التطبيق دون الحاجة لتحديث البرنامج وتثبيت نسخ جديدة في كل مرة.</li>
+        <li data-num="10.2"><strong>الفحص الذكي والمرن للبرنامج:</strong> فحص دوري مجدول للتحديثات بحسب الدقائق المختارة (من دقيقة واحدة والافتراضي 10 دقائق)، مع زر فوري لـ «التحقق الآن».</li>
+        <li data-num="10.3"><strong>آلية الترقية الآمنة:</strong> إمكانية تنزيل تحديثات البرنامج مباشرة أو عبر المتصفح مع جلب الحزمة المناسبة لنظام تشغيلك آلياً.</li>
+        <li data-num="10.4"><strong>الحذف الذاتي للمخلفات:</strong> تنظيف فوري لملفات التثبيت المؤقتة بعد اكتمال الترقية لمنع استهلاك مساحة التخزين.</li>
+        <li data-num="10.5"><strong>سهولة الوصول الشاملة:</strong> بنية متوافقة بالكامل للمكفوفين عبر اختصارات لوحة المفاتيح في ويندوز، وإيماءات اللمس في أندرويد.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sec-11">
+    <div class="section-header">
+      <span class="section-num">11</span>
+      <h2 class="section-title">المصادر المعتمدة</h2>
+    </div>
+    <div class="card">
+      <p style="margin-bottom: 12px;">كافة المواد والمحتويات مستمدة من قواعد معرفية عامة ومفتوحة، وحقوقها محفوظة لمؤسساتها الأصلية:</p>
+      <ul class="item-list">
+        <li data-num="11.1"><strong>المكتبة الشاملة:</strong> <a href="https://shamela.ws" target="_blank" rel="noopener">shamela.ws</a></li>
+        <li data-num="11.2"><strong>مؤسسة هنداوي:</strong> <a href="https://www.safahat.org" target="_blank" rel="noopener">safahat.org</a></li>
+        <li data-num="11.3"><strong>المشاريع المعرفية:</strong> ويكيبيديا، ويكاموس، ويكي الاقتباس، ويكي مصدر، موسوعة المعرفة.</li>
+        <li data-num="11.4"><strong>المصادر التقنية والإخبارية:</strong> BBC عربي، RT عربي، البوابة العربية للأخبار التقنية، التقنية بلا حدود.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 12. FAQ -->
+  <section id="sec-12">
+    <div class="section-header">
+      <span class="section-num">12</span>
+      <h2 class="section-title">الأسئلة الشائعة (FAQ)</h2>
+    </div>
+    <div class="card">
+      <ul class="item-list">
+        <li data-num="12.1">
+          <strong>ما هي المحركات الصوتية التي تعمل أوفلاين دون إنترنت؟</strong>
+          <p style="color: var(--text-muted); margin-top: 4px;">في نظام <strong>أندرويد</strong>، تدعم المنظومة كافة محركات قراءة النصوص المثبتة على النظام محلياً والتي تحوي أصواتاً عربية لتعمل بالكامل أوفلاين دون إنترنت. وفي نظام <strong>ويندوز</strong>، يعمل محرك CP5 (SAPI) أوفلاين بالاعتماد على أصوات النظام المثبتة على الكمبيوتر. بينما تتطلب المحركات السحابية مثل Microsoft TTS و ElevenLabs و Gemini وجود اتصال بالإنترنت.</p>
+        </li>
+        <li data-num="12.2">
+          <strong>لماذا تنقطع قراءة محركي ElevenLabs أو Gemini أحياناً؟</strong>
+          <p style="color: var(--text-muted); margin-top: 4px;">يرجع ذلك عادةً للحدود المفروضة على الحسابات المجانية؛ ولذا يُنصح باستخدام مفتاح مدفوع (Paid Key) لضمان توليد صوتي طويل ومستقر دون توقف.</p>
+        </li>
+        <li data-num="12.3">
+          <strong>هل تُحذف كتبي المحملة أو علاماتي المرجعية عند تحديث البرنامج؟</strong>
+          <p style="color: var(--text-muted); margin-top: 4px;">لا، يتم الاحتفاظ بجميع بياناتك وعلاماتك وكتبك المحملة في مسار تخزين محلي آمن ومستقل لا يتأثر إطلاقاً بعمليات التحديث المتتابعة.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 13. CONTACT & COMMUNITY -->
+  <section id="sec-13">
+    <div class="section-header">
+      <span class="section-num">13</span>
+      <h2 class="section-title">المطور وقنوات التواصل</h2>
+    </div>
+
+    <div class="contact-card">
+      <h2>✍️ المطور والتواصل المباشر</h2>
+      <p>تصميم وتطوير وبرمجة: <strong>أحمد حسن عبد النبي (Ahmed Hassan)</strong></p>
+
+      <!-- Community Invite Box -->
+      <div class="community-invite-box">
+        <div class="community-invite-title">🌟 يسعدنا ويشرفنا انضمامكم إلينا:</div>
+        <p style="margin-bottom: 12px; font-size: 15px;">يسعدنا انضمامكم لقناتنا على تيليجرام لمتابعة التحديثات والمشاريع البرمجية، ومجموعة النقاش التقنية لطرح الأسئلة والاقتراحات والملاحظات:</p>
+        <div class="actions-container" style="margin-top: 0;">
+          <a class="btn-action btn-tg" href="https://t.me/Basira_Tech" target="_blank" rel="noopener">📢 قناة تيليجرام: بصيرة تقنية</a>
+          <a class="btn-action btn-tg" href="https://t.me/+6e6e1QVB4z8xMGE0" target="_blank" rel="noopener">👥 مجموعة النقاش التقني</a>
+        </div>
+      </div>
+
+      <p style="margin-top: 18px;">للتواصل المباشر مع المطور لأي استفسارات أو دعم فني:</p>
+
+      <div class="contact-items-grid">
+        <div class="contact-box">
+          <div>
+            <div class="contact-box-title">رقم الهاتف / واتساب</div>
+            <div class="contact-box-val">+20 155 886 3325</div>
+          </div>
+          <button class="copy-btn" onclick="copyText('+201558863325', this)">📋 نسخ الرقم</button>
+        </div>
+
+        <div class="contact-box">
+          <div>
+            <div class="contact-box-title">حساب تيليجرام الشخصي</div>
+            <div class="contact-box-val">@ah3376</div>
+          </div>
+          <button class="copy-btn" onclick="copyText('ah3376', this)">📋 نسخ المعرّف</button>
+        </div>
+
+        <div class="contact-box">
+          <div>
+            <div class="contact-box-title">البريد الإلكتروني</div>
+            <div class="contact-box-val">ah2635670@gmail.com</div>
+          </div>
+          <button class="copy-btn" onclick="copyText('ah2635670@gmail.com', this)">📋 نسخ البريد</button>
+        </div>
+      </div>
+
+      <div class="actions-container">
+        <a class="btn-action btn-wa" href="https://wa.me/201558863325" target="_blank" rel="noopener">💬 محادثة واتساب</a>
+        <a class="btn-action btn-tg" href="https://t.me/ah3376" target="_blank" rel="noopener">✈️ مراسلة تيليجرام المباشرة</a>
+        <a class="btn-action btn-em" href="mailto:ah2635670@gmail.com">📧 إرسال بريد إلكتروني</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rk-site-footer" role="contentinfo">
+  <div class="rk-wrap">
+    دليل استخدام «بوابة القراءة والمعرفة» (RKGate) الموحد لنظامي Windows و Android.
+  </div>
+</footer>
+
+</div>
+
+<!-- Back to top button -->
+<button id="backToTop" class="back-to-top" aria-label="الرجوع إلى أعلى الصفحة" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+  ▲
+</button>
+
+<script>
+// Copy text helper
+function copyText(text, btn) {
+  const originalText = btn.textContent;
+  const onSuccess = () => {
+    btn.textContent = '✓ تم النسخ!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = originalText;
+      btn.classList.remove('copied');
+    }, 1800);
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+  } else {
+    fallbackCopy(text, onSuccess);
+  }
+}
+
+function fallbackCopy(text, cb) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try {
+    document.execCommand('copy');
+    if (cb) cb();
+  } catch (e) {
+    console.error('Copy failed', e);
+  }
+  document.body.removeChild(ta);
+}
+
+// Show/hide back to top button
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('backToTop');
+  if (window.scrollY > 300) {
+    btn.classList.add('visible');
+  } else {
+    btn.classList.remove('visible');
+  }
+});
+</script>
+</body>
+</html>
