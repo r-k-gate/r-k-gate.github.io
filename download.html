@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="حمّل بوابة القراءة والمعرفة لأندرويد أو ويندوز من ملف التحديثات الرسمي.">
+  <title>التحميل | بوابة القراءة والمعرفة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/download.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى الرئيسي</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="الصفحة الرئيسية لبوابة القراءة والمعرفة">بوابة القراءة والمعرفة</a>
+      <nav class="site-nav" aria-label="القائمة الرئيسية">
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="guide.html">الدليل</a></li>
+          <li><a href="download.html" aria-current="page">التحميل</a></li>
+          <li><a href="about.html">حول المطور</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <section class="hero" aria-labelledby="download-title">
+      <h1 id="download-title">تحميل التطبيق</h1>
+      <p class="lead">اختر نسخة نظامك من صندوق الاختيار، ثم اضغط «تجهيز الرابط»؛ سيُجلب الرابط وملاحظات الإصدار من ملف التحديثات الرسمي في هذا المستودع.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="picker-title">
+      <h2 id="picker-title">اختر النسخة</h2>
+      <label class="field" for="edition">النظام وصيغة الملف</label>
+      <select id="edition" name="edition">
+        <optgroup label="أندرويد">
+          <option value="android_apk">أندرويد — ملف APK</option>
+        </optgroup>
+        <optgroup label="ويندوز">
+          <option value="windows_exe">ويندوز — ملف التثبيت Setup EXE</option>
+          <option value="windows_zip">ويندوز — ملف مضغوط ZIP / EXE</option>
+        </optgroup>
+      </select>
+
+      <div class="actions">
+        <button class="btn" id="prepare" type="button">تجهيز الرابط</button>
+      </div>
+
+      <p class="status" id="download-status" role="status" aria-live="polite" aria-atomic="true">
+        جارٍ تحميل بيانات الإصدارات...
+      </p>
+
+      <div class="result" id="download-result" hidden>
+        <h2>رابط التحميل جاهز</h2>
+        <p><strong id="result-app">بوابة القراءة والمعرفة</strong>
+          <span class="version-badge" id="result-version"></span></p>
+        <h3>ملاحظات الإصدار</h3>
+        <div class="notes" id="result-notes"></div>
+        <a class="btn gold" id="result-link" href="#" download>تحميل</a>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="ملاحظات مهمة">
+      <article class="card">
+        <h3>تحديث أندرويد مباشر</h3>
+        <p>النسخة الجديدة تحمل نفس التوقيع، لذلك لا يلزم إلغاء تثبيت النسخة القديمة قبل التحديث.</p>
+      </article>
+      <article class="card">
+        <h3>بياناتك محفوظة</h3>
+        <p>الكتب المحملة والمفضلة والعلامات تبقى في مسار تخزين مستقل لا يتأثر بالتحديث.</p>
+      </article>
+    </section>
+  </main>
+
+  <div id="site-live" role="status" aria-live="polite" aria-atomic="true" class="wrap"></div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      بوابة القراءة والمعرفة (RKGate) — منظومة موحدة لنظامي ويندوز وأندرويد.
+    </div>
+  </footer>
+</body>
+</html>
