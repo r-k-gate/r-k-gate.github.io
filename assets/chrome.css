@@ -1,0 +1,89 @@
+/* قشرة التنقل المشتركة للدليل. أسماء الفئات معزولة حتى لا تتعارض مع تنسيق الدليل الأصلي. */
+.rk-skip {
+  position: absolute;
+  inset-inline-start: -9999px;
+  top: 8px;
+  z-index: 300;
+  background: #073b52;
+  color: #fff !important;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+.rk-skip:focus {
+  inset-inline-start: 12px;
+  color: #fff !important;
+}
+
+.rk-site-header {
+  background: linear-gradient(135deg, #0b5c7e 0%, #073b52 100%);
+  color: #fff;
+  padding: 12px 0;
+}
+.rk-site-header .rk-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
+.rk-wrap {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.rk-brand {
+  color: #fff !important;
+  font-size: 20px;
+  font-weight: 800;
+  text-decoration: none !important;
+}
+.rk-brand:hover,
+.rk-brand:focus-visible {
+  color: #fff !important;
+  text-decoration: none !important;
+}
+.rk-nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.rk-nav a {
+  display: inline-block;
+  color: #fff !important;
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 99px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: none;
+}
+.rk-nav a:hover,
+.rk-nav a[aria-current="page"] {
+  background: #fff;
+  color: #073b52 !important;
+}
+.rk-nav a:focus-visible,
+.rk-brand:focus-visible,
+.rk-skip:focus-visible {
+  outline: 3px solid #d9a441;
+  outline-offset: 3px;
+}
+
+.rk-site-footer {
+  background: #073b52;
+  color: #dce9f2;
+  padding: 20px 0;
+  text-align: center;
+  font-size: 15px;
+}
+.rk-site-footer a { color: #fff !important; }
+
+main:focus { outline: none; }
+@media (forced-colors: active) {
+  .rk-nav a { border: 1px solid ButtonText; }
+}
