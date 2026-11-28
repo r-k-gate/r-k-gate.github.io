@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.rkgate.app",
+      "sha256_cert_fingerprints": [
+        "14:56:35:45:95:E2:B6:46:06:06:9B:21:C6:B9:3A:AA:87:D8:18:A5:47:49:06:92:1A:AD:97:78:70:50:8E:2D"
+      ]
+    }
+  }
+]
